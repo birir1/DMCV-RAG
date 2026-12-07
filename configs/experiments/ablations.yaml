@@ -1,0 +1,10 @@
+benchmark: DMCV-v2
+configurations:
+  - Full DMCV-RAG
+  - Without Evidence Agent
+  - Without Counterfactual Agent
+  - Without Verification Agent
+  - Without Challenge Agent
+  - Without Dynamic Coordinator
+  - Without QLoRA Adaptation
+metrics: [exact_match, token_level_f1, faithfulness, abstention_rate, relative_latency]

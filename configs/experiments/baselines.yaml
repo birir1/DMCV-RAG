@@ -1,0 +1,5 @@
+baselines: [Standard RAG, Fixed Verification, Self-RAG, DMCV-RAG]
+benchmarks: [DMCV-v1, DMCV-v2]
+seeds: [42, 100, 202, 303, 404]
+report_mean_and_standard_deviation: true
+paired_bootstrap_significance_test: true

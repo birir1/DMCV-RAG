@@ -1,0 +1,10 @@
+controller:
+  actions: [Accept, Retrieve, Verify, Regenerate, Abstain]
+  state_components:
+    - unresolved_evidence_gaps
+    - response_uncertainty
+    - contradiction_risk
+    - response_instability
+    - remaining_computational_budget
+# Populate weights, thresholds, action costs, and iteration limits from
+# the verified experimental configuration rather than guessing.

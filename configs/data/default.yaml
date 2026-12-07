@@ -1,0 +1,16 @@
+benchmark:
+  variants: [DMCV-v1, DMCV-v2]
+  source_datasets: [FEVER, HotpotQA, MuSiQue, QASPER, RAGTruth]
+  reported_prepared_records: 343171
+  held_out_test_queries_per_variant: 1200
+  partition_ratio: {train: 0.70, validation: 0.15, test: 0.15}
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+preparation:
+  normalization_stage: normalized_v1
+  prepared_stage: prepared_v1
+  duplicate_audit: duplicate_records.json
+  split_integrity_audit: split_integrity_audit.json
+  evidence_integrity_audit: stage_a_to_c_evidence_integrity_audit.js

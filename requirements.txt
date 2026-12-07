@@ -1,0 +1,4 @@
+# Pin exact versions only after validating the actual implementation environment.
+# Manuscript stack: torch, transformers, peft, bitsandbytes,
+# sentence-transformers, faiss-cpu (or compatible GPU build), datasets,
+# accelerate, pyyaml, pandas, numpy, scikit-learn, pytest.

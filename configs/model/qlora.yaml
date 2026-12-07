@@ -1,0 +1,8 @@
+generator:
+  model_name: Qwen/Qwen2.5-7B-Instruct
+  adaptation: QLoRA
+  quantization: {bits: 4, quant_type: nf4}
+  lora: {rank: 16, alpha: 32, dropout: 0.05}
+  training: {epochs: 20, learning_rate: 0.0002, batch_size: 16}
+# Manuscript Appendix D.4 values. Add omitted settings only after verifying
+# the actual training configuration.

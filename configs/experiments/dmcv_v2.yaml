@@ -1,0 +1,6 @@
+experiment:
+  name: dmcv_v2
+  benchmark: DMCV-v2
+  seeds: [42, 100, 202, 303, 404]
+  test_queries: 1200
+  metrics: [exact_match, token_level_f1, faithfulness, abstention_rate, end_to_end_latency]

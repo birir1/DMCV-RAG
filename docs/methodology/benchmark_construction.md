@@ -1,0 +1,3 @@
+# Benchmark Construction
+
+The manuscript constructs DMCV-v1 and DMCV-v2 from FEVER, HotpotQA, MuSiQue, QASPER, and RAGTruth. The prepared collection contains 343,171 records. Pipeline stages are named normalized_v1 and prepared_v1. Partitions are 70/15/15; each variant has 1,200 held-out test queries. DMCV-v1 emphasizes evidence-grounded QA and lower contradiction intensity. DMCV-v2 emphasizes competing evidence, ambiguity, contradiction, incomplete context, and abstention. Integrity artifacts named in the manuscript include duplicate_records.json, split_integrity_audit.json, and stage_a_to_c_evidence_integrity_audit.js. Confirm the actual audit extension before release. Do not fabricate audit outputs.

@@ -1,0 +1,5 @@
+retrieval:
+  embedding_model: BAAI/bge-large-en-v1.5
+  reranker_model: BAAI/bge-reranker-large
+  vector_index: FAISS
+# Add other parameters from the verified experiment configuration.
