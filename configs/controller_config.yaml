@@ -1,0 +1,52 @@
+retrieval:
+  initial_depth: 5
+  candidate_depths: [5, 8, 11, 15]
+  maximum_depth: 15
+  rerank_top_k: 5
+
+controller:
+  max_iterations: 3
+  max_retrieval_attempts: 2
+  max_regeneration_attempts: 2
+
+risk:
+  thresholds:
+    low: 0.35
+    high: 0.75
+
+  signals:
+    contradiction: true
+    unsupported_claims: true
+    challenge_severity: true
+    counterfactual: true
+
+decision_regions:
+  low_risk:
+    maximum_risk: 0.35
+    action: ACCEPT
+
+  moderate_risk:
+    minimum_risk: 0.35
+    maximum_risk: 0.75
+    action: VERIFY
+
+  high_conflict:
+    contradiction_rate_threshold: 0.40
+    action: REGENERATE
+
+  high_risk:
+    minimum_risk: 0.75
+    action: ABSTAIN
+
+actions:
+  - ACCEPT
+  - RETRIEVE
+  - VERIFY
+  - REGENERATE
+  - ABSTAIN
+
+logging:
+  enabled: true
+  save_decision_history: true
+  save_agent_assessments: true
+  output_dir: experiments/logs

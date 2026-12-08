@@ -1,0 +1,64 @@
+training:
+  model_name: Qwen/Qwen2.5-7B-Instruct
+  output_dir: checkpoints/qwen2.5-7b-dmcv
+
+  epochs: 20
+  learning_rate: 0.0002
+  per_device_train_batch_size: 16
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 1
+  max_sequence_length: 2048
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+  optimizer: paged_adamw_8bit
+  scheduler: cosine
+  logging_steps: 25
+  evaluation_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+
+precision:
+  load_in_4bit: true
+  quantization_type: nf4
+  use_double_quantization: true
+  compute_dtype: bfloat16
+  fp16: false
+  bf16: true
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+data:
+  train_path: data/processed
+  validation_split: validation
+  train_split: train
+  text_field: inference
+  target_field: supervision
+  preprocessing_num_workers: 4
+
+reproducibility:
+  seeds: [42, 100, 202, 303, 404]
+  deterministic: true
+
+checkpointing:
+  save_adapter_only: true
+  save_tokenizer: true
+  resume_from_checkpoint: null

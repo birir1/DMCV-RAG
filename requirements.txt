@@ -1,4 +1,91 @@
-# Pin exact versions only after validating the actual implementation environment.
-# Manuscript stack: torch, transformers, peft, bitsandbytes,
-# sentence-transformers, faiss-cpu (or compatible GPU build), datasets,
-# accelerate, pyyaml, pandas, numpy, scikit-learn, pytest.
+
+# ============================================
+# DMCV-RAG: Core scientific computing
+# ============================================
+numpy
+scipy
+pandas
+scikit-learn
+tqdm
+joblib
+pyyaml
+python-dotenv
+
+# ============================================
+# Deep learning and Hugging Face ecosystem
+# ============================================
+torch
+transformers
+datasets
+accelerate
+tokenizers
+safetensors
+huggingface-hub
+sentencepiece
+
+# ============================================
+# QLoRA and parameter-efficient fine-tuning
+# ============================================
+peft
+trl
+bitsandbytes
+
+# ============================================
+# Retrieval, embeddings, and vector search
+# ============================================
+sentence-transformers
+faiss-cpu
+
+# ============================================
+# Natural language inference and verification
+# ============================================
+nltk
+
+# ============================================
+# RAG and language-model integrations
+# ============================================
+langchain
+langchain-core
+langchain-community
+langchain-huggingface
+
+# ============================================
+# Evaluation and experiment tracking
+# ============================================
+evaluate
+rouge-score
+sacrebleu
+bert-score
+tensorboard
+
+# ============================================
+# Data processing and document handling
+# ============================================
+jsonlines
+orjson
+beautifulsoup4
+lxml
+pypdf
+
+# ============================================
+# Visualization and analysis
+# ============================================
+matplotlib
+seaborn
+plotly
+
+# ============================================
+# API and application utilities
+# ============================================
+requests
+httpx
+pydantic
+fastapi
+uvicorn
+
+# ============================================
+# Testing and code quality
+# ============================================
+pytest
+pytest-cov
+ruff

@@ -1,0 +1,68 @@
+benchmarks:
+  fever:
+    display_name: FEVER
+    task_type: claim_verification
+    test_file: data/processed/fever/test.jsonl
+    prediction_file: experiments/predictions/fever_predictions.jsonl
+    primary_metrics:
+      - accuracy
+      - macro_f1
+    required_prediction_fields:
+      - record_id
+      - prediction
+
+  hotpotqa:
+    display_name: HotpotQA
+    task_type: multi_hop_question_answering
+    test_file: data/processed/hotpotqa/test.jsonl
+    prediction_file: experiments/predictions/hotpotqa_predictions.jsonl
+    primary_metrics:
+      - exact_match
+      - token_f1
+    required_prediction_fields:
+      - record_id
+      - prediction
+
+  musique:
+    display_name: MuSiQue
+    task_type: multi_hop_question_answering
+    test_file: data/processed/musique/test.jsonl
+    prediction_file: experiments/predictions/musique_predictions.jsonl
+    primary_metrics:
+      - exact_match
+      - token_f1
+    required_prediction_fields:
+      - record_id
+      - prediction
+
+  qasper:
+    display_name: QASPER
+    task_type: scientific_question_answering
+    test_file: data/processed/qasper/test.jsonl
+    prediction_file: experiments/predictions/qasper_predictions.jsonl
+    primary_metrics:
+      - exact_match
+      - token_f1
+    required_prediction_fields:
+      - record_id
+      - prediction
+
+  ragtruth:
+    display_name: RAGTruth
+    task_type: hallucination_detection
+    test_file: data/processed/ragtruth/test.jsonl
+    prediction_file: experiments/predictions/ragtruth_predictions.jsonl
+    primary_metrics:
+      - precision
+      - recall
+      - f1
+      - hallucination_rate
+    required_prediction_fields:
+      - record_id
+      - prediction
+
+execution:
+  fail_on_missing_test_file: true
+  fail_on_missing_prediction_file: false
+  validate_record_ids: true
+  preserve_original_test_order: true

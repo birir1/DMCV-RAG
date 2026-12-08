@@ -1,0 +1,40 @@
+generation:
+  model_name: Qwen/Qwen2.5-7B-Instruct
+  max_new_tokens: 512
+  min_new_tokens: 1
+  do_sample: false
+  num_beams: 1
+  temperature: 1.0
+  top_p: 1.0
+  repetition_penalty: 1.05
+  length_penalty: 1.0
+
+  prompt:
+    max_input_tokens: 6144
+    include_query: true
+    include_retrieved_evidence: true
+    include_source_provenance: true
+    require_evidence_grounding: true
+
+  response:
+    require_citations: true
+    allow_abstention: true
+    abstention_message: "Insufficient reliable evidence to provide a supported answer."
+    distinguish_supported_and_uncertain_claims: true
+    avoid_unsupported_specificity: true
+
+  refinement:
+    enabled: true
+    max_refinement_attempts: 2
+    preserve_supported_information: true
+    remove_contradicted_claims: true
+    require_verification_before_acceptance: true
+
+  stopping:
+    early_stopping: true
+    stop_on_eos: true
+
+runtime:
+  use_cache: true
+  inference_batch_size: 1
+  device_map: auto

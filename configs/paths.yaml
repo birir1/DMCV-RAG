@@ -1,0 +1,32 @@
+project:
+  root: .
+  source: src/dmcv_rag
+
+data:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  external: data/external
+
+models:
+  checkpoints: checkpoints
+  adapters: checkpoints/adapters
+  pretrained_cache: checkpoints/pretrained
+
+retrieval:
+  indexes: data/indexes
+  metadata: data/indexes/metadata
+
+experiments:
+  root: experiments
+  results: experiments/results
+  evaluation: experiments/evaluation
+  logs: experiments/logs
+  predictions: experiments/predictions
+  figures: experiments/figures
+  tables: experiments/tables
+
+artifacts:
+  manifests: artifacts/manifests
+  reports: artifacts/reports
+  exports: artifacts/exports

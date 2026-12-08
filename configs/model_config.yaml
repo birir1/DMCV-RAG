@@ -1,0 +1,81 @@
+# DMCV-RAG model configuration
+
+generation:
+  model_name: "Qwen/Qwen2.5-7B-Instruct"
+  model_type: "causal_lm"
+  quantization:
+    enabled: true
+    load_in_4bit: true
+    quant_type: "nf4"
+    use_double_quant: true
+    compute_dtype: "bfloat16"
+  lora:
+    enabled: true
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules:
+      - "q_proj"
+      - "k_proj"
+      - "v_proj"
+      - "o_proj"
+      - "gate_proj"
+      - "up_proj"
+      - "down_proj"
+  training:
+    epochs: 20
+    learning_rate: 0.0002
+    batch_size: 16
+    gradient_accumulation_steps: 1
+    max_sequence_length: 2048
+
+embedding:
+  model_name: "BAAI/bge-large-en-v1.5"
+  dimension: 1024
+  normalize_embeddings: true
+  query_instruction: "Represent this sentence for searching relevant passages: "
+
+reranker:
+  model_name: "BAAI/bge-reranker-large"
+  top_k: 5
+  batch_size: 16
+
+verification:
+  model_name: "cross-encoder/nli-deberta-v3-large"
+  labels:
+    - "CONTRADICTS"
+    - "NEUTRAL"
+    - "SUPPORTS"
+  batch_size: 16
+
+controller:
+  initial_retrieval_depth: 5
+  retrieval_depths:
+    - 5
+    - 8
+    - 11
+    - 15
+  max_retrieval_depth: 15
+  max_iterations: 3
+  max_retrieval_attempts: 2
+  max_regeneration_attempts: 2
+  risk_thresholds:
+    low: 0.35
+    high: 0.75
+
+vector_store:
+  backend: "faiss"
+  index_type: "IndexFlatIP"
+  similarity: "cosine"
+  embedding_dimension: 1024
+
+runtime:
+  device: "auto"
+  random_seeds:
+    - 42
+    - 100
+    - 202
+    - 303
+    - 404
+  output_dir: "experiments/results"
+  checkpoint_dir: "checkpoints"

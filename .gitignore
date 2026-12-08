@@ -1,3 +1,4 @@
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -6,15 +7,27 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+build/
+dist/
+
+# Environments and secrets
 .venv/
 venv/
 env/
-.ipynb_checkpoints/
 .env
 .env.*
 !.env.example
 *.key
 *.pem
+
+# Editors and operating systems
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local datasets
 data/raw/*
 data/interim/*
 data/processed/*
@@ -23,21 +36,36 @@ data/external/*
 !data/interim/README.md
 !data/processed/README.md
 !data/external/README.md
-checkpoints/*
+
+# Local vector indexes and model artifacts
+data/indexes/
+checkpoints/
 *.safetensors
 *.bin
 *.pt
 *.pth
 *.ckpt
 *.onnx
-experiments/logs/*
+
+# Generated experiments and logs
+experiments/runs/
+experiments/logs/
+experiments/end_to_end_test.log
+*.log
+
+# Preserve manuscript reference results locally.
+# Reviewers should generate fresh results using the evaluation pipeline.
 experiments/results/*
 !experiments/results/README.md
+
+# Generated outputs
 outputs/*
 !outputs/figures/README.md
 !outputs/tables/README.md
 !outputs/reports/README.md
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+
+# Experiment tracking and caches
+wandb/
+lightning_logs/
+.tensorboard/
+.cache/

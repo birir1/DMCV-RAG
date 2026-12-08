@@ -1,0 +1,95 @@
+# DMCV-RAG benchmark dataset configuration
+
+datasets:
+  fever:
+    name: "FEVER"
+    task_type: "claim_verification"
+    path: "data/processed/fever"
+    splits:
+      train: "train.jsonl"
+      validation: "validation.jsonl"
+      test: "test.jsonl"
+    primary_metrics:
+      - "accuracy"
+      - "macro_f1"
+      - "exact_match"
+      - "faithfulness"
+
+  hotpotqa:
+    name: "HotpotQA"
+    task_type: "multi_hop_question_answering"
+    path: "data/processed/hotpotqa"
+    splits:
+      train: "train.jsonl"
+      validation: "validation.jsonl"
+      test: "test.jsonl"
+    primary_metrics:
+      - "exact_match"
+      - "token_f1"
+      - "faithfulness"
+
+  musique:
+    name: "MuSiQue"
+    task_type: "multi_hop_question_answering"
+    path: "data/processed/musique"
+    splits:
+      train: "train.jsonl"
+      validation: "validation.jsonl"
+      test: "test.jsonl"
+    primary_metrics:
+      - "exact_match"
+      - "token_f1"
+      - "faithfulness"
+
+  qasper:
+    name: "QASPER"
+    task_type: "scientific_question_answering"
+    path: "data/processed/qasper"
+    splits:
+      train: "train.jsonl"
+      validation: "validation.jsonl"
+      test: "test.jsonl"
+    primary_metrics:
+      - "exact_match"
+      - "token_f1"
+      - "faithfulness"
+
+  ragtruth:
+    name: "RAGTruth"
+    task_type: "hallucination_detection"
+    path: "data/processed/ragtruth"
+    splits:
+      train: "train.jsonl"
+      validation: "validation.jsonl"
+      test: "test.jsonl"
+    primary_metrics:
+      - "precision"
+      - "recall"
+      - "f1"
+      - "hallucination_rate"
+
+evaluation:
+  test_samples_per_benchmark: 1200
+  train_validation_test_ratio:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  random_seeds:
+    - 42
+    - 100
+    - 202
+    - 303
+    - 404
+  significance_level: 0.01
+  bootstrap:
+    enabled: true
+    resamples: 10000
+    confidence_level: 0.95
+
+storage:
+  format: "jsonl"
+  encoding: "utf-8"
+  processed_dir: "data/processed"
+  interim_dir: "data/interim"
+  manifest: "data/interim/preparation_manifest.json"
+  summary: "data/interim/dataset_summary.csv"

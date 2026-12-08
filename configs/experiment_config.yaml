@@ -1,0 +1,53 @@
+experiment:
+  name: DMCV-RAG
+  version: "2.0"
+  description: >
+    Dynamic multi-agent evidence assessment and claim verification
+    for trustworthy scientific knowledge generation.
+
+  framework:
+    generation_model: Qwen/Qwen2.5-7B-Instruct
+    embedding_model: BAAI/bge-large-en-v1.5
+    reranker_model: BAAI/bge-reranker-large
+    verification_model: cross-encoder/nli-deberta-v3-large
+
+  components:
+    evidence_agent: true
+    counterfactual_agent: true
+    verification_agent: true
+    challenge_agent: true
+    dynamic_controller: true
+    response_refiner: true
+
+  configuration_files:
+    model: configs/model_config.yaml
+    dataset: configs/dataset_config.yaml
+    training: configs/training_config.yaml
+    retrieval: configs/controller_config.yaml
+    generation: configs/generation_config.yaml
+    evaluation: configs/evaluation_config.yaml
+
+  benchmarks:
+    - fever
+    - hotpotqa
+    - musique
+    - qasper
+    - ragtruth
+
+  reproducibility:
+    seeds: [42, 100, 202, 303, 404]
+    deterministic: true
+
+  directories:
+    data: data/processed
+    checkpoints: checkpoints
+    results: experiments/results
+    evaluation: experiments/evaluation
+    logs: experiments/logs
+
+  execution:
+    training_enabled: false
+    evaluation_enabled: true
+    save_predictions: true
+    save_agent_traces: true
+    continue_on_benchmark_error: false
